@@ -5,11 +5,11 @@
     "hook": "A little train circles the Christmas tree",
     "start": 20,
     "focus": 0.5,
-    "fit": "full",
-    "push": {
+    "fit": "stack",
+    "detail": {
       "x": 0.62,
-      "y": 0.6,
-      "z": 1.7
+      "y": 0.62,
+      "z": 2.4
     }
   },
   {
@@ -18,11 +18,11 @@
     "hook": "Four stockings hung by a crackling fire",
     "start": 40,
     "focus": 0.5,
-    "fit": "full",
-    "push": {
+    "fit": "stack",
+    "detail": {
       "x": 0.25,
       "y": 0.42,
-      "z": 1.8
+      "z": 2.4
     }
   },
   {
@@ -32,11 +32,11 @@
     "hook": "Ice skaters in a tiny Christmas village",
     "start": 30,
     "focus": 0.5,
-    "fit": "full",
-    "push": {
+    "fit": "stack",
+    "detail": {
       "x": 0.56,
-      "y": 0.8,
-      "z": 1.9
+      "y": 0.82,
+      "z": 2.6
     }
   },
   {
@@ -46,11 +46,11 @@
     "hook": "Snow falling past the window on Christmas Eve",
     "start": 60,
     "focus": 0.5,
-    "fit": "full",
-    "push": {
+    "fit": "stack",
+    "detail": {
       "x": 0.86,
-      "y": 0.35,
-      "z": 1.7
+      "y": 0.3,
+      "z": 2.2
     }
   },
   {
@@ -59,11 +59,11 @@
     "hook": "The mantel clock ticks toward Christmas",
     "start": 70,
     "focus": 0.5,
-    "fit": "full",
-    "push": {
+    "fit": "stack",
+    "detail": {
       "x": 0.37,
-      "y": 0.12,
-      "z": 2
+      "y": 0.1,
+      "z": 2.6
     }
   },
   {
@@ -73,11 +73,11 @@
     "hook": "A carousel turns in the Christmas village",
     "start": 90,
     "focus": 0.5,
-    "fit": "full",
-    "push": {
+    "fit": "stack",
+    "detail": {
       "x": 0.66,
-      "y": 0.75,
-      "z": 2.1
+      "y": 0.78,
+      "z": 2.8
     }
   },
   {
@@ -86,11 +86,11 @@
     "hook": "Hot cocoa and a quiet Christmas Eve",
     "start": 95,
     "focus": 0.5,
-    "fit": "full",
-    "push": {
+    "fit": "stack",
+    "detail": {
       "x": 0.66,
       "y": 0.9,
-      "z": 1.8
+      "z": 2.6
     }
   },
   {
@@ -100,7 +100,12 @@
     "hook": "Christmas Eve, the whole room aglow",
     "start": 5,
     "focus": 0.5,
-    "fit": "full"
+    "fit": "stack",
+    "detail": {
+      "x": 0.88,
+      "y": 0.5,
+      "z": 2.4
+    }
   },
   {
     "id": "GkS-f5JLaUE-1",
@@ -197,7 +202,12 @@
     "hook": "Lightning lights up the trees again and again",
     "start": 0,
     "focus": 0.5,
-    "fit": "full"
+    "fit": "stack",
+    "detail": {
+      "x": 0.2,
+      "y": 0.3,
+      "z": 2.2
+    }
   },
   {
     "id": "qFIUSfn6lhs-1",
@@ -333,7 +343,12 @@
     "hook": "A real September thunderstorm, from the porch",
     "start": 45,
     "focus": 0.5,
-    "fit": "full"
+    "fit": "stack",
+    "detail": {
+      "x": 0.8,
+      "y": 0.3,
+      "z": 2
+    }
   },
   {
     "id": "qFIUSfn6lhs-2",
@@ -469,7 +484,12 @@
     "hook": "Sitting out a real storm on a covered porch",
     "start": 17,
     "focus": 0.5,
-    "fit": "full"
+    "fit": "stack",
+    "detail": {
+      "x": 0.5,
+      "y": 0.8,
+      "z": 2
+    }
   },
   {
     "id": "qFIUSfn6lhs-3",

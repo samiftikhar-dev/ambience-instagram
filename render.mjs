@@ -71,11 +71,13 @@ export function labelFor(clip, v) {
 const spaced = (s) => s.toUpperCase().split('').join(' ').replace(/ {3}/g, '   ');
 
 /** drawtext from a file, so quotes, colons and apostrophes need no escaping. */
-function text(dir, name, value, { font, size, y, alpha, color = 'white' }) {
+function text(dir, name, value, { font, size, y, alpha, color = 'white', box = false }) {
   const file = posix.join(dir, `${name}.txt`);
   writeFileSync(file, value);
+  // On a busy picture ("stack") the words get a soft dark backing, fading with them.
+  const backing = box ? ':box=1:boxcolor=0x0e0806@0.55:boxborderw=10' : '';
   return `drawtext=fontfile=${font}:textfile=${file}:fontsize=${size}:fontcolor=${color}:x=(w-text_w)/2:y=${y}` +
-    `:shadowcolor=black@0.55:shadowx=0:shadowy=3:expansion=none:alpha='${alpha}'`;
+    `:shadowcolor=black@0.55:shadowx=0:shadowy=3:expansion=none:alpha='${alpha}'${backing}`;
 }
 
 // In at 0.3s, out by 4.8s: the scene then plays with nothing on it.
@@ -100,39 +102,47 @@ export function renderClip(clip, v, outDir = 'out') {
 
   const L = LENGTH, F = BLEND;
   const focus = Math.min(1, Math.max(0, clip.focus ?? 0.5));
-  // A slow push toward one detail and back (Christmas, Dec 2026): `push` is
-  // {x, y, z}, the point as fractions of the frame and the closest zoom. The zoom
-  // follows 1 - cos over exactly one loop, so the Reel ends where it began and the
-  // seam stays invisible. The frame is upscaled first so the pan does not judder.
-  let fg = `scale=${W}:-2`;
-  if (clip.push && clip.fit === 'full') {
-    const { x = 0.5, y = 0.5, z = 1.5 } = clip.push;
+  // fit "stack" (Sam, Dec 3 2026: no blur, show the whole scene, no zooming): the
+  // whole frame across the top and, filling the rest, a still close-up of one
+  // detail, `detail` {x, y, z}: the point as fractions of the frame and how close.
+  // Sam (Dec 3): the two must read as different pictures, so the close-up is tight
+  // and a dark band with a gold line and "UP CLOSE" sits between them.
+  let frame;
+  if (clip.fit === 'stack') {
+    const { x = 0.5, y = 0.5, z = 2.4 } = clip.detail || {};
     const [sw, sh] = execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', src]).toString().trim().split(',').map(Number);
-    const fh = Math.round((W * sh) / sw / 2) * 2;
-    fg = `scale=${W * 2}:${fh * 2}:flags=lanczos,zoompan=z='1+${z - 1}*(1-cos(2*PI*it/${L}))/2':` +
-      `x='(iw-iw/zoom)*${x}':y='(ih-ih/zoom)*${y}':d=1:s=${W}x${fh}:fps=${FPS}`;
+    const D = 64, th = Math.round((W * sh) / sw / 2) * 2, bh = H - th - D;
+    const label = posix.join(dir, 'upclose.txt');
+    writeFileSync(label, spaced('Up close'));
+    frame = `split[t0][d0];[t0]scale=${W}:${th}:flags=lanczos,pad=${W}:${th + D}:0:0:color=0x0e0806,` +
+      `drawbox=x=0:y=${th + D / 2 - 2}:w=${W}:h=4:color=0xC9A15B@0.95:t=fill,` +
+      `drawtext=fontfile=${SANS}:textfile=${label}:fontsize=26:fontcolor=0xE8D2A0:x=(w-text_w)/2:y=${th + D / 2}-text_h/2:box=1:boxcolor=0x0e0806:boxborderw=14:expansion=none[top];` +
+      `[d0]crop=w='ih/${z}*${W}/${bh}':h='ih/${z}':x='(iw-ow)*${x}':y='(ih-oh)*${y}',scale=${W}:${bh}:flags=lanczos[bot];[top][bot]vstack`;
+  } else if (clip.fit === 'full') {
+    frame = `split[bg0][fg0];[bg0]scale=${W}:${H}:force_original_aspect_ratio=increase,crop=${W}:${H},boxblur=30:2,eq=brightness=-0.12[bg];` +
+      `[fg0]scale=${W}:-2[fg];[bg][fg]overlay=0:(H-h)/2`;
+  } else {
+    frame = `crop=w=ih*9/16:h=ih:x=(iw-ow)*${focus}:y=0,scale=${W}:${H}`;
   }
-  const frame = clip.fit === 'full'
-    ? `split[bg0][fg0];[bg0]scale=${W}:${H}:force_original_aspect_ratio=increase,crop=${W}:${H},boxblur=30:2,eq=brightness=-0.12[bg];` +
-      `[fg0]${fg}[fg];[bg][fg]overlay=0:(H-h)/2`
-    : `crop=w=ih*9/16:h=ih:x=(iw-ow)*${focus}:y=0,scale=${W}:${H}`;
 
   const hookLines = wrap(clip.hook, 18);
   const label = labelFor(clip, v);
   // The full layout's frame starts about 656px down; keep the place line clear of it.
-  const top = clip.fit === 'full' ? 230 : 300;
+  // In "stack" the opening words sit on the close-up, just under the divider.
+  const top = clip.fit === 'stack' ? 720 : clip.fit === 'full' ? 230 : 300;
   // The channel's name stays on for the whole clip (so the loop has no jump),
   // in the blurred band under the frame, above where Instagram draws the caption.
   const brandY = clip.fit === 'crop' ? 1340 : 1310;
   // The tagline gives way to a pop-up at 6 seconds: where the full video is.
   const TAG_ALPHA = 'if(lt(t,5.5),0.75,if(lt(t,6.2),0.75*(6.2-t)/0.7,0))';
   const LINK_ALPHA = 'if(lt(t,6),0,if(lt(t,6.7),0.95*(t-6)/0.7,0.95))';
+  const box = clip.fit === 'stack';
   const overlays = [
-    text(dir, 'brand', spaced('The Ambience Experience'), { font: SANS, size: 32, y: brandY, alpha: '0.92' }),
-    text(dir, 'tagline', v.tagline || 'real places · real sound', { font: SERIF, size: 34, y: brandY + 56, alpha: TAG_ALPHA }),
-    text(dir, 'link', 'Full video on YouTube · link in bio', { font: SERIF, size: 34, y: brandY + 56, alpha: LINK_ALPHA }),
-    ...hookLines.map((line, i) => text(dir, `h${i}`, line, { font: SERIF, size: 78, y: top + i * 96, alpha: HOOK_ALPHA })),
-    ...(label ? [text(dir, 'place', spaced(label), { font: SANS, size: 30, y: top + hookLines.length * 96 + 40, alpha: HOOK_ALPHA })] : []),
+    text(dir, 'brand', spaced('The Ambience Experience'), { font: SANS, size: 32, y: brandY, alpha: '0.92', box }),
+    text(dir, 'tagline', v.tagline || 'real places · real sound', { font: SERIF, size: 34, y: brandY + 56, alpha: TAG_ALPHA, box }),
+    text(dir, 'link', 'Full video on YouTube · link in bio', { font: SERIF, size: 34, y: brandY + 56, alpha: LINK_ALPHA, box }),
+    ...hookLines.map((line, i) => text(dir, `h${i}`, line, { font: SERIF, size: 78, y: top + i * 96, alpha: HOOK_ALPHA, box })),
+    ...(label ? [text(dir, 'place', spaced(label), { font: SANS, size: 30, y: top + hookLines.length * 96 + 40, alpha: HOOK_ALPHA, box })] : []),
   ];
 
   const f = [
