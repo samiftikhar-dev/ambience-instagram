@@ -83,8 +83,13 @@ note. Sessions here are never to claim a fix without checking the whole set.
   or recreate: page shows Reels tab + Facts tab, notes save as typed).
 - Instagram @the.ambience.experience (theambienceexp@gmail.com). Meta app
   AutoPosterTAE (id 1808192427042708) in development mode, admin Waid Louie's
-  Facebook account. IG_ACCESS_TOKEN works (checked Oct 10); it lasts 60 days,
-  renew around Dec 1 2026. Mackenzie also manages the account.
+  Facebook account. IG_ACCESS_TOKEN was refreshed Dec 3 2026 and lasts until about Feb 2 2027.
+  Renew it with the "Refresh Instagram token" workflow (refresh-token.mjs) while it
+  still works: Instagram returns a new token and the script stores it with the
+  SECRETS_WRITE_TOKEN secret (a fine-grained GitHub token, this repo, Secrets
+  read/write; it expires too). Generate token in the browser pane does not work
+  (the Instagram window lands on the home page). Sam is the only Meta app admin
+  (Waid removed Nov 29 2026). Mackenzie also manages the account.
 - Comments: Sam asks in chat each day; follow COMMENTS.md (read-only browsing,
   signed in as the.ambience.experience), save to
   C:\Users\samif\ambience-engagement\<date>.md and history.json.
