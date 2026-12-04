@@ -720,6 +720,86 @@
           "y": 0.5,
           "z": 2.4
         }
+      },
+      {
+        "src": 0,
+        "start": 15,
+        "fit": "stack",
+        "detail": {
+          "x": 0.64,
+          "y": 0,
+          "z": 2.6
+        }
+      },
+      {
+        "src": 1,
+        "start": 35,
+        "fit": "stack",
+        "detail": {
+          "x": 0.47,
+          "y": 0.62,
+          "z": 2.6
+        }
+      },
+      {
+        "src": 0,
+        "start": 55,
+        "fit": "stack",
+        "detail": {
+          "x": 0.93,
+          "y": 0.45,
+          "z": 2.6
+        }
+      },
+      {
+        "src": 1,
+        "start": 75,
+        "fit": "stack",
+        "detail": {
+          "x": 0.06,
+          "y": 0,
+          "z": 3.2
+        }
+      },
+      {
+        "src": 0,
+        "start": 100,
+        "fit": "stack",
+        "detail": {
+          "x": 0.84,
+          "y": 0.78,
+          "z": 2.8
+        }
+      },
+      {
+        "src": 1,
+        "start": 50,
+        "fit": "stack",
+        "detail": {
+          "x": 0.74,
+          "y": 0.85,
+          "z": 3
+        }
+      },
+      {
+        "src": 0,
+        "start": 85,
+        "fit": "stack",
+        "detail": {
+          "x": 0.18,
+          "y": 0,
+          "z": 2.6
+        }
+      },
+      {
+        "src": 1,
+        "start": 25,
+        "fit": "stack",
+        "detail": {
+          "x": 0.05,
+          "y": 1,
+          "z": 2.4
+        }
       }
     ],
     "hooks": [
@@ -730,7 +810,15 @@
       "The mantel clock ticks toward Christmas",
       "A carousel turns in the Christmas village",
       "Hot cocoa and a quiet Christmas Eve",
-      "Christmas Eve, the whole room aglow"
+      "Christmas Eve, the whole room aglow",
+      "A golden star tops the Christmas tree",
+      "Presents wrapped and waiting under the tree",
+      "A warm lamp and gifts by the snowy window",
+      "Nutcrackers and a snowman line the mantel",
+      "A lantern candle glows on the table",
+      "A golden reindeer stands by the cocoa",
+      "A winter painting hangs above the mantel",
+      "Plaid blankets waiting on the sofa"
     ],
     "tags": [
       "#christmasambience",

@@ -108,6 +108,114 @@
     }
   },
   {
+    "id": "cwwbs5uQf3Y-9",
+    "video": "cwwbs5uQf3Y",
+    "hook": "A golden star tops the Christmas tree",
+    "start": 15,
+    "focus": 0.5,
+    "fit": "stack",
+    "detail": {
+      "x": 0.64,
+      "y": 0,
+      "z": 2.6
+    }
+  },
+  {
+    "id": "cwwbs5uQf3Y-10",
+    "video": "cwwbs5uQf3Y",
+    "src": "cwwbs5uQf3Y-b",
+    "hook": "Presents wrapped and waiting under the tree",
+    "start": 35,
+    "focus": 0.5,
+    "fit": "stack",
+    "detail": {
+      "x": 0.47,
+      "y": 0.62,
+      "z": 2.6
+    }
+  },
+  {
+    "id": "cwwbs5uQf3Y-11",
+    "video": "cwwbs5uQf3Y",
+    "hook": "A warm lamp and gifts by the snowy window",
+    "start": 55,
+    "focus": 0.5,
+    "fit": "stack",
+    "detail": {
+      "x": 0.93,
+      "y": 0.45,
+      "z": 2.6
+    }
+  },
+  {
+    "id": "cwwbs5uQf3Y-12",
+    "video": "cwwbs5uQf3Y",
+    "src": "cwwbs5uQf3Y-b",
+    "hook": "Nutcrackers and a snowman line the mantel",
+    "start": 75,
+    "focus": 0.5,
+    "fit": "stack",
+    "detail": {
+      "x": 0.06,
+      "y": 0,
+      "z": 3.2
+    }
+  },
+  {
+    "id": "cwwbs5uQf3Y-13",
+    "video": "cwwbs5uQf3Y",
+    "hook": "A lantern candle glows on the table",
+    "start": 100,
+    "focus": 0.5,
+    "fit": "stack",
+    "detail": {
+      "x": 0.84,
+      "y": 0.78,
+      "z": 2.8
+    }
+  },
+  {
+    "id": "cwwbs5uQf3Y-14",
+    "video": "cwwbs5uQf3Y",
+    "src": "cwwbs5uQf3Y-b",
+    "hook": "A golden reindeer stands by the cocoa",
+    "start": 50,
+    "focus": 0.5,
+    "fit": "stack",
+    "detail": {
+      "x": 0.74,
+      "y": 0.85,
+      "z": 3
+    }
+  },
+  {
+    "id": "cwwbs5uQf3Y-15",
+    "video": "cwwbs5uQf3Y",
+    "hook": "A winter painting hangs above the mantel",
+    "start": 85,
+    "focus": 0.5,
+    "fit": "stack",
+    "detail": {
+      "x": 0.18,
+      "y": 0,
+      "z": 2.6
+    }
+  },
+  {
+    "id": "cwwbs5uQf3Y-16",
+    "video": "cwwbs5uQf3Y",
+    "src": "cwwbs5uQf3Y-b",
+    "hook": "Plaid blankets waiting on the sofa",
+    "start": 25,
+    "focus": 0.5,
+    "fit": "stack",
+    "detail": {
+      "x": 0.05,
+      "y": 1,
+      "z": 2.4
+    }
+  },
+  {
     "id": "GkS-f5JLaUE-1",
     "video": "GkS-f5JLaUE",
     "hook": "An autumn morning by the falls",
