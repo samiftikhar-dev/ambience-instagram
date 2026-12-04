@@ -13,7 +13,7 @@ name: Post a Reel
 # got the LuxyBasement app blocked).
 #
 # December 2026 (Sam, Dec 4): one Christmas and one regular Reel a day, starting
-# Dec 5 at about 8am Pacific (the 16:00 UTC slot), at least 4 hours apart.
+# Dec 4 (Sam moved the start up), first slot about 8am Pacific (16:00 UTC), at least 4 hours apart.
 on:
   schedule:
     - cron: '0 16 * * *'
@@ -80,7 +80,6 @@ jobs:
           COUNT: ${{ github.event.inputs.count || '1' }}
           SPACING: ${{ github.event.inputs.spacing || '35' }}
           CLIPS: ${{ github.event.inputs.clips || '' }}
-          NOT_BEFORE: '2026-12-05T16:00:00Z'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
