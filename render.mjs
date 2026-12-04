@@ -100,9 +100,21 @@ export function renderClip(clip, v, outDir = 'out') {
 
   const L = LENGTH, F = BLEND;
   const focus = Math.min(1, Math.max(0, clip.focus ?? 0.5));
+  // A slow push toward one detail and back (Christmas, Dec 2026): `push` is
+  // {x, y, z}, the point as fractions of the frame and the closest zoom. The zoom
+  // follows 1 - cos over exactly one loop, so the Reel ends where it began and the
+  // seam stays invisible. The frame is upscaled first so the pan does not judder.
+  let fg = `scale=${W}:-2`;
+  if (clip.push && clip.fit === 'full') {
+    const { x = 0.5, y = 0.5, z = 1.5 } = clip.push;
+    const [sw, sh] = execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', src]).toString().trim().split(',').map(Number);
+    const fh = Math.round((W * sh) / sw / 2) * 2;
+    fg = `scale=${W * 2}:${fh * 2}:flags=lanczos,zoompan=z='1+${z - 1}*(1-cos(2*PI*it/${L}))/2':` +
+      `x='(iw-iw/zoom)*${x}':y='(ih-ih/zoom)*${y}':d=1:s=${W}x${fh}:fps=${FPS}`;
+  }
   const frame = clip.fit === 'full'
     ? `split[bg0][fg0];[bg0]scale=${W}:${H}:force_original_aspect_ratio=increase,crop=${W}:${H},boxblur=30:2,eq=brightness=-0.12[bg];` +
-      `[fg0]scale=${W}:-2[fg];[bg][fg]overlay=0:(H-h)/2`
+      `[fg0]${fg}[fg];[bg][fg]overlay=0:(H-h)/2`
     : `crop=w=ih*9/16:h=ih:x=(iw-ow)*${focus}:y=0,scale=${W}:${H}`;
 
   const hookLines = wrap(clip.hook, 18);

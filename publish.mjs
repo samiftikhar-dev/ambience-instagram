@@ -26,9 +26,10 @@ const API = 'https://graph.instagram.com/v23.0';
 const TOKEN = process.env.IG_ACCESS_TOKEN;
 const MODE = process.env.MODE || 'publish';
 const REPO = process.env.GITHUB_REPOSITORY;
-// One Halloween and one regular Reel a day (Sam, Oct 23 2026), at least 3 hours apart; a GitHub
-// delay can bunch two runs, so never closer than this. A burst run sets 0.
-const MIN_GAP_HOURS = Number(process.env.MIN_GAP_HOURS ?? 3);
+// Several Reels a day in December (Sam, Dec 3 2026), at least 2 hours apart (the
+// five daily slots are 2 hours apart); a GitHub delay can bunch two runs, so never
+// closer than this. A burst run sets 0.
+const MIN_GAP_HOURS = Number(process.env.MIN_GAP_HOURS ?? 2);
 const RATE_LIMIT = new Set([4, 9, 17, 32, 613]);
 const BLOCKED = new Set([368, 190, 10, 200]);
 
@@ -132,8 +133,14 @@ async function main() {
   // Sam (Oct 23, Oct 26): two Reels a day until Halloween, then one. While a priority
   // video is in season that is one Halloween and one regular; once the Halloween
   // Reels run out, the regular lane takes both. CLIP picks a Reel by hand.
-  const surgeEnd = Object.values(videos).filter((v) => v.priority && v.until).map((v) => v.until).sort().pop() || '';
-  const cap = { special: 1, regular: surgeEnd && today <= surgeEnd ? 2 : 1 };
+  // Christmas (Sam, Dec 3): a priority video's `perDay` sets how many of its Reels
+  // go out a day, plus one regular; when its Reels run out, the regular lane takes
+  // the whole day's share until the `until` date.
+  const live = Object.values(videos).filter((v) => v.priority && v.until && today <= v.until);
+  const surgeEnd = live.map((v) => v.until).sort().pop() || '';
+  const cap = { special: Math.max(1, ...live.map((v) => v.perDay || 1)), regular: 1 };
+  const specialLeft = clips.some((c) => ready(c) && laneOf(c) === 'special');
+  if (surgeEnd && !specialLeft) cap.regular = cap.special + 1 - postedToday.special;
   let next;
   if (process.env.CLIP) next = clips.find((c) => c.id === process.env.CLIP && ready(c));
   else for (const lane of ['special', 'regular']) {

@@ -548,7 +548,7 @@
     "until": "2026-10-31",
     "tagline": "original Halloween music",
     "endLine": "Original Halloween music.",
-    "intro": "Hi, I'm Bob! ðŸ‘‹ After a long career as an engineer, I retired and went outside. This Halloween I stayed in, and built a haunted library. Whether you need to focus, unwind, or just want a little shiver, I hope it makes your evening.",
+    "intro": "Hi, I'm Bob! 👋 After a long career as an engineer, I retired and went outside. This Halloween I stayed in, and built a haunted library. Whether you need to focus, unwind, or just want a little shiver, I hope it makes your evening.",
     "sounds": "original Halloween music and ghostly ambience",
     "onSite": false,
     "made": "Everything you see and hear began as AI-assisted generation, from the library and the ghosts to the music. Then I spent nearly 200 hours editing, animating and compositing it in DaVinci Resolve.",
@@ -618,6 +618,155 @@
       "#halloween2026",
       "#gothicambience",
       "#spookyseason"
+    ]
+  },
+  "cwwbs5uQf3Y": {
+    "short": "Cozy Christmas Ambience",
+    "place": "A Christmas Eve living room",
+    "region": null,
+    "anon": true,
+    "hours": 3.5,
+    "fire": true,
+    "priority": true,
+    "until": "2026-12-25",
+    "endScene": true,
+    "tagline": "real sounds · Christmas Eve",
+    "endLine": "Real sounds. Merry Christmas.",
+    "intro": "Hi, I'm Bob! 👋 After a long career as an engineer, I retired and went outside. Christmas was always a special season in my home growing up, so this year I built a Christmas Eve living room to share a little of that feeling. I hope it brings some warmth to your evening.",
+    "sounds": "a crackling fireplace, a ticking clock and a little train",
+    "onSite": false,
+    "made": "Everything you see, the fire included, is AI-generated imagery and animation, brought together through detailed compositing. Everything you hear is an authentic field recording.",
+    "sources": [
+      "cwwbs5uQf3Y",
+      "cwwbs5uQf3Y-b"
+    ],
+    "cuts": [
+      {
+        "src": 0,
+        "start": 20,
+        "push": {
+          "x": 0.62,
+          "y": 0.6,
+          "z": 1.7
+        }
+      },
+      {
+        "src": 0,
+        "start": 40,
+        "push": {
+          "x": 0.25,
+          "y": 0.42,
+          "z": 1.8
+        }
+      },
+      {
+        "src": 1,
+        "start": 30,
+        "push": {
+          "x": 0.56,
+          "y": 0.8,
+          "z": 1.9
+        }
+      },
+      {
+        "src": 1,
+        "start": 60,
+        "push": {
+          "x": 0.86,
+          "y": 0.35,
+          "z": 1.7
+        }
+      },
+      {
+        "src": 0,
+        "start": 70,
+        "push": {
+          "x": 0.37,
+          "y": 0.12,
+          "z": 2
+        }
+      },
+      {
+        "src": 1,
+        "start": 90,
+        "push": {
+          "x": 0.66,
+          "y": 0.75,
+          "z": 2.1
+        }
+      },
+      {
+        "src": 0,
+        "start": 95,
+        "push": {
+          "x": 0.66,
+          "y": 0.9,
+          "z": 1.8
+        }
+      },
+      {
+        "src": 1,
+        "start": 5
+      }
+    ],
+    "hooks": [
+      "A little train circles the Christmas tree",
+      "Four stockings hung by a crackling fire",
+      "Ice skaters in a tiny Christmas village",
+      "Snow falling past the window on Christmas Eve",
+      "The mantel clock ticks toward Christmas",
+      "A carousel turns in the Christmas village",
+      "Hot cocoa and a quiet Christmas Eve",
+      "Christmas Eve, the whole room aglow"
+    ],
+    "tags": [
+      "#christmasambience",
+      "#cozychristmas",
+      "#christmasfireplace",
+      "#christmaseve",
+      "#christmasvibes"
+    ],
+    "perDay": 3
+  },
+  "A6MZEpDTjSM": {
+    "short": "Intense Fall Thunderstorm",
+    "place": "A sheltered porch",
+    "region": null,
+    "anon": true,
+    "hours": 9,
+    "footage": true,
+    "onSite": true,
+    "sounds": "heavy rain, gusting wind and rolling thunder",
+    "made": "The storm was filmed and recorded on location in September 2026, near the autumn equinox. The original footage was soft, so the porch and furnishings were sharpened with AI. The lightning and every sound come from the real storm.",
+    "sources": [
+      "A6MZEpDTjSM",
+      "A6MZEpDTjSM2"
+    ],
+    "cuts": [
+      {
+        "src": 1,
+        "start": 0
+      },
+      {
+        "src": 0,
+        "start": 45
+      },
+      {
+        "src": 0,
+        "start": 17
+      }
+    ],
+    "hooks": [
+      "Lightning lights up the trees again and again",
+      "A real September thunderstorm, from the porch",
+      "Sitting out a real storm on a covered porch"
+    ],
+    "tags": [
+      "#thunderstormsounds",
+      "#lightningstorm",
+      "#thunderstormambience",
+      "#rainsounds",
+      "#sleepsounds"
     ]
   }
 }

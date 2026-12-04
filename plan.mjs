@@ -50,7 +50,7 @@ for (let k = 0; k < rounds; k++) {
     // Sam chose the whole frame on a blurred copy (Oct 10 2026) for every Reel;
     // "crop" (fills the screen) stays available per clip by hand.
     const fit = prior.fit ?? 'full';
-    clips.push({ id: clipId, video: id, ...(srcId !== id ? { src: srcId } : {}), hook, start, focus: prior.focus ?? 0.5, fit, ...(prior.hold ? { hold: true } : {}) });
+    clips.push({ id: clipId, video: id, ...(srcId !== id ? { src: srcId } : {}), hook, start, focus: prior.focus ?? 0.5, fit, ...(cut?.push ? { push: cut.push } : {}), ...(prior.hold ? { hold: true } : {}) });
   }
 }
 // Mackenzie (Oct 10): videos already seen on Instagram once go way down, after
