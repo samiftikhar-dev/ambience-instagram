@@ -2,7 +2,9 @@ name: Refresh Instagram token
 
 # Extends IG_ACCESS_TOKEN for another 60 days while it still works (Sam, Dec 3
 # 2026: the Generate token window would not open properly in the browser pane).
-# Run by hand from the Actions tab. See refresh-token.mjs for the exit codes.
+# Instagram hands back a new token each time; the script stores it in
+# IG_ACCESS_TOKEN with SECRETS_WRITE_TOKEN, never printing it. Run by hand from
+# the Actions tab. See refresh-token.mjs for the exit codes.
 on:
   workflow_dispatch:
 
@@ -21,4 +23,5 @@ jobs:
       - name: Refresh
         env:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          GH_TOKEN: ${{ secrets.SECRETS_WRITE_TOKEN }}
         run: node refresh-token.mjs
