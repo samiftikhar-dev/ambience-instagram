@@ -26,10 +26,13 @@ const API = 'https://graph.instagram.com/v23.0';
 const TOKEN = process.env.IG_ACCESS_TOKEN;
 const MODE = process.env.MODE || 'publish';
 const REPO = process.env.GITHUB_REPOSITORY;
-// Several Reels a day in December (Sam, Dec 3 2026), at least 2 hours apart (the
-// five daily slots are 2 hours apart); a GitHub delay can bunch two runs, so never
-// closer than this. A burst run sets 0.
-const MIN_GAP_HOURS = Number(process.env.MIN_GAP_HOURS ?? 2);
+// One Christmas and one regular Reel a day (Sam, Dec 4 2026): the first from 8am
+// Pacific, the second at least 4 hours later, so they don't bunch up in the
+// morning when GitHub runs late. A burst run sets 0.
+const MIN_GAP_HOURS = Number(process.env.MIN_GAP_HOURS ?? 4);
+// Nothing posts before this time (ISO, from publish.yml); Sam, Dec 4: start the
+// next morning around 8am.
+const NOT_BEFORE = process.env.NOT_BEFORE ? Date.parse(process.env.NOT_BEFORE) : 0;
 const RATE_LIMIT = new Set([4, 9, 17, 32, 613]);
 const BLOCKED = new Set([368, 190, 10, 200]);
 
@@ -155,7 +158,8 @@ async function main() {
     console.log(`Quota used: ${q.quota_usage ?? 0}/${q.config?.quota_total ?? 100}. Next: ${next ? `${next.id} "${next.hook}"` : 'nothing queued'}.`);
     return;
   }
-  if (!next) { console.log(process.env.CLIP ? `${process.env.CLIP} is not queued or already posted.` : 'Nothing to post right now: the day\'s Halloween and regular Reels have both gone out, or nothing is queued.'); return; }
+  if (!next) { console.log(process.env.CLIP ? `${process.env.CLIP} is not queued or already posted.` : 'Nothing to post right now: the day\'s Reels have gone out, or nothing is queued.'); return; }
+  if (Date.now() < NOT_BEFORE) { console.log(`Posting starts ${process.env.NOT_BEFORE}; nothing goes out before then.`); return; }
 
   // Never overnight, Pacific time, whatever starts the run: night posts reach
   // nobody and read as a bot.

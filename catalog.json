@@ -826,8 +826,7 @@
       "#christmasfireplace",
       "#christmaseve",
       "#christmasvibes"
-    ],
-    "perDay": 3
+    ]
   },
   "A6MZEpDTjSM": {
     "short": "Intense Fall Thunderstorm",
@@ -886,6 +885,7 @@
       "#thunderstormambience",
       "#rainsounds",
       "#sleepsounds"
-    ]
+    ],
+    "fire": true
   }
 }

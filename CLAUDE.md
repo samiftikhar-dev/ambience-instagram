@@ -13,7 +13,8 @@ the lessons and the state.
   was recorded where. Where a description is silent, use the placeholder line.
 - Nothing posts unless a Reel is approved on the review page AND its video's
   facts are confirmed there. Nothing starts until Sam says "go".
-- TWO Reels a day until Halloween (Sam, Oct 23 and 26), then ONE a day. publish.mjs posts one Halloween (priority) and one regular Reel a day, at least 3 hours apart; once the Halloween Reels run out the regular lane takes both until the Halloween video's until date (Oct 31). Never 11pm to 7am. Mackenzie asked for one a day (Oct 11) and Sam agreed on Oct 13; the Halloween stretch is the exception. LuxyBasement's Meta app was blocked at about 57
+- DECEMBER (Sam, Dec 4): one Christmas Reel (cwwbs5uQf3Y, priority until Dec 25) and one regular Reel a day, from Dec 5 about 8am Pacific (NOT_BEFORE in publish.yml, a 16:00 UTC slot), at least 4 hours apart, until the queue runs out. The storm porch fire is AI (Bob, via Sam). Christmas Reels use fit "stack" (whole scene on top, a close-up below, gold UP CLOSE divider; Sam rejected zooming and blurred bands). A priority video's `perDay` can raise its daily count.
+- Earlier: TWO Reels a day until Halloween (Sam, Oct 23 and 26), then ONE a day. publish.mjs posts one Halloween (priority) and one regular Reel a day, at least 3 hours apart; once the Halloween Reels run out the regular lane takes both until the Halloween video's until date (Oct 31). Never 11pm to 7am. Mackenzie asked for one a day (Oct 11) and Sam agreed on Oct 13; the Halloween stretch is the exception. LuxyBasement's Meta app was blocked at about 57
   posts in a day.
 - Never automate comments on other people's posts (Instagram forbids it).
   Replies on his own posts and a daily hand-posted comment list are fine.
