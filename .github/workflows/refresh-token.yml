@@ -1,0 +1,24 @@
+name: Refresh Instagram token
+
+# Extends IG_ACCESS_TOKEN for another 60 days while it still works (Sam, Dec 3
+# 2026: the Generate token window would not open properly in the browser pane).
+# Run by hand from the Actions tab. See refresh-token.mjs for the exit codes.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Refresh
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: node refresh-token.mjs
