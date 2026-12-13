@@ -16,12 +16,11 @@ name: Post a Reel
 # Dec 4 (Sam moved the start up), first slot about 8am Pacific (16:00 UTC), at least 4 hours apart.
 on:
   schedule:
-    - cron: '0 16 * * *'
-    - cron: '30 18 * * *'
-    - cron: '30 20 * * *'
-    - cron: '30 22 * * *'
-    - cron: '30 0 * * *'
-    - cron: '30 2 * * *'
+    # Every hour at 47 minutes past, 7:47am to 10:47pm Pacific in winter (Dec 12:
+    # GitHub ran the top-of-hour slots 8+ hours late, into the overnight block, so the
+    # second Reel never went out). The daily caps and the 4-hour gap keep it to two.
+    - cron: '47 15-23 * * *'
+    - cron: '47 0-6 * * *'
   workflow_dispatch:
     inputs:
       mode:
