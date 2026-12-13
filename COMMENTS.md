@@ -1,11 +1,11 @@
 # Daily comment list
 
-Sam asks for this in chat ("today's comments"); there is no scheduled routine (Sam, Oct 10 2026). Reply with the list in chat, ready to forward to Mackenzie.
+Since Dec 12 2026 a scheduled task (ambience-daily-comments, 9am daily) builds the list and asks Sam to approve it. After Sam says "go" in chat, Claude likes each approved post and posts the approved comments word for word, 2 to 3 minutes apart, and stops on any Instagram warning. Before that approval, everything below is read only. Sam can also ask for a list in chat at any time.
 
 Build today's Instagram comment list for The Ambience Experience (Instagram: @the.ambience.experience; YouTube: youtube.com/@theambienceexperience). The channel is Bob's: after a long engineering career he retired and now visits real places, records the sound himself and builds 9-hour ambience videos (fire, water, rain, cabins) from his own photos and footage, with some AI-assisted animation that he discloses. Mackenzie posts the comments by hand from @the.ambience.experience. Your job is only to find the posts and draft the comments. Comments are in Bob's first-person voice.
 
 HARD RULES
-- Read only. Never like, follow, comment, message, save or post anything on Instagram yourself, and never log in or out or switch accounts. If Instagram shows a challenge, captcha or "suspicious activity" screen, stop and report it.
+- Read only until Sam approves the day's list in chat; then only the approved likes and comments. Never follow, message, save or post anything else, and never log in or out or switch accounts. If Instagram shows a challenge, captcha or "suspicious activity" screen, stop and report it.
 - Use the built-in browser (tools named mcp__Claude_Browser__*). Load them in one ToolSearch call with query "mcp__Claude_Browser__" if they are deferred. Prefer javascript_tool / get_page_text over screenshots for reading.
 - Keep it light: no more than about 40 page loads in total, a few seconds apart.
 - Never mention his former employer or anything that identifies him beyond "Bob".

@@ -16,8 +16,10 @@ the lessons and the state.
 - DECEMBER (Sam, Dec 4): one Christmas Reel (cwwbs5uQf3Y, priority until Dec 25) and one regular Reel a day, from Dec 4 (runs hourly at :47 past, 7:47am to 10:47pm Pacific, since Dec 12 because GitHub ran the old fixed slots 8+ hours late; publish.mjs still honours a NOT_BEFORE env if set), at least 4 hours apart, until the queue runs out. On Dec 4 Sam waived the facts check for 11 older Reels (Mount Rainier 1-3, Fall Creek 1-3, Kay Falls 1-3, desert storm 2-3; desert storm 1 stays out, "needs redone") and they are queued in the regular lane. The storm porch fire is AI (Bob, via Sam). Christmas Reels use fit "stack" (whole scene on top, a close-up below, gold UP CLOSE divider; Sam rejected zooming and blurred bands). A priority video's `perDay` can raise its daily count.
 - Earlier: TWO Reels a day until Halloween (Sam, Oct 23 and 26), then ONE a day. publish.mjs posts one Halloween (priority) and one regular Reel a day, at least 3 hours apart; once the Halloween Reels run out the regular lane takes both until the Halloween video's until date (Oct 31). Never 11pm to 7am. Mackenzie asked for one a day (Oct 11) and Sam agreed on Oct 13; the Halloween stretch is the exception. LuxyBasement's Meta app was blocked at about 57
   posts in a day.
-- Never automate comments on other people's posts (Instagram forbids it).
-  Replies on his own posts and a daily hand-posted comment list are fine.
+- Comments on other people's posts: never posted by code in GitHub Actions or the API.
+  Since Dec 12 2026 (Sam's ruling) Claude posts the daily list in the browser pane,
+  liking each post too, but ONLY after Sam approves that day's list in chat; see
+  COMMENTS.md (scheduled task ambience-daily-comments). Replies on his own posts are fine.
 - Never ask for or repeat a token in chat; secrets go in with `gh secret set`
   or the GitHub secrets page.
 - Everything runs as code in GitHub Actions (no Metricool, Sam's ruling).
