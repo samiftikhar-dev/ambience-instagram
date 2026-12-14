@@ -542,5 +542,10 @@
     "mediaId": "18183681139439973",
     "permalink": "https://www.instagram.com/reel/Dg5KBvNhtF1/",
     "at": "2026-12-13T15:04:03.497Z"
+  },
+  "o5rIMjVFMmw-1": {
+    "status": "failed",
+    "error": "POST 17841420803128671/media failed: An unknown error has occurred. (code 1)",
+    "at": "2026-12-14T05:55:44.378Z"
   }
 }
