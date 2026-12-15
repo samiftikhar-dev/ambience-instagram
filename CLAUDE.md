@@ -20,7 +20,7 @@ the lessons and the state.
 - Comments on other people's posts: never posted by code in GitHub Actions or the API.
   Since Dec 12 2026 (Sam's ruling) Claude posts the daily list in the browser pane,
   liking each post too, but ONLY after Sam approves that day's list in chat; see
-  COMMENTS.md (scheduled task ambience-daily-comments). Replies on his own posts are fine.
+  COMMENTS.md (built each morning in the main Ambience thread since Dec 15 2026; the old scheduled task ambience-daily-comments is paused). Replies on his own posts are fine.
 - Never ask for or repeat a token in chat; secrets go in with `gh secret set`
   or the GitHub secrets page.
 - Everything runs as code in GitHub Actions (no Metricool, Sam's ruling).

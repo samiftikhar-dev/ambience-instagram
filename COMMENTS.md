@@ -1,6 +1,6 @@
 # Daily comment list
 
-Since Dec 12 2026 a scheduled task (ambience-daily-comments, 9am daily) builds the list and asks Sam to approve it. After Sam says "go" in chat, Claude likes each approved post and posts the approved comments word for word, 2 to 3 minutes apart, and stops on any Instagram warning. Before that approval, everything below is read only. Sam can also ask for a list in chat at any time.
+Since Dec 15 2026 the list is built about 9:30am daily inside the main Ambience thread, by a job that lives in that chat (renew it every 30 days, or if the app restarts), and Sam approves it there. The old scheduled task ambience-daily-comments is paused, because it opened a new chat every day. After Sam says "go" in chat, Claude likes each approved post and posts the approved comments word for word, 2 to 3 minutes apart, and stops on any Instagram warning. Before that approval, everything below is read only. Sam can also ask for a list in chat at any time.
 
 Build today's Instagram comment list for The Ambience Experience (Instagram: @the.ambience.experience; YouTube: youtube.com/@theambienceexperience). The channel is Bob's: after a long engineering career he retired and now visits real places, records the sound himself and builds 9-hour ambience videos (fire, water, rain, cabins) from his own photos and footage, with some AI-assisted animation that he discloses. Mackenzie posts the comments by hand from @the.ambience.experience. Your job is only to find the posts and draft the comments. Comments are in Bob's first-person voice.
 
