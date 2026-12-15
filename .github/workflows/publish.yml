@@ -18,7 +18,10 @@ on:
   schedule:
     # Every hour at 47 minutes past, 7:47am to 10:47pm Pacific in winter (Dec 12:
     # GitHub ran the top-of-hour slots 8+ hours late, into the overnight block, so the
-    # second Reel never went out). The daily caps and the 4-hour gap keep it to two.
+    # second Reel never went out). The daily caps and the 4-hour gap keep the count right.
+    # Dec 15: GitHub drops most of these runs (one on Dec 14, at 6:55am, inside the
+    # overnight block, so nothing posted). A scheduled run now stays on and tries again
+    # every 20 minutes for up to 5 hours, so one start covers most of a day.
     - cron: '47 15-23 * * *'
     - cron: '47 0-6 * * *'
   workflow_dispatch:
@@ -88,6 +91,8 @@ jobs:
             [ "${{ github.event.inputs.anytime }}" = true ] && export ALLOW_NIGHT=1
           else
             n=1; gap=0; export MODE=$INPUT_MODE
+            # 16 tries, 20 minutes apart, within the 350-minute limit.
+            [ "$GITHUB_EVENT_NAME" = schedule ] && { n=16; gap=20; KEEP=1; }
           fi
           rc=0
           for i in $(seq 1 "$n"); do
@@ -104,7 +109,8 @@ jobs:
               git push -q
             fi
             # Stop the burst on a block, a quota pause or a failure.
-            [ "$rc" = 0 ] || break
+            # A scheduled run waits out a pause (75: overnight, or too soon after the last Reel).
+            if [ "$rc" != 0 ] && ! { [ "$rc" = 75 ] && [ "$KEEP" = 1 ]; }; then break; fi
             [ "$i" -lt "$n" ] && sleep $((gap * 60))
           done
           [ "$rc" = 75 ] && rc=0
