@@ -51,7 +51,7 @@ for (let k = 0; k < rounds; k++) {
     // "crop" (fills the screen) stays available per clip by hand.
     // A cut can choose its own layout ("stack" with a `detail`, Dec 2026).
     const fit = cut?.fit ?? prior.fit ?? 'full';
-    clips.push({ id: clipId, video: id, ...(srcId !== id ? { src: srcId } : {}), hook, start, focus: prior.focus ?? 0.5, fit, ...(cut?.detail ? { detail: cut.detail } : {}), ...(prior.hold ? { hold: true } : {}) });
+    clips.push({ id: clipId, video: id, ...(srcId !== id ? { src: srcId } : {}), hook, start, focus: prior.focus ?? 0.5, fit, ...(cut?.detail ? { detail: cut.detail } : {}), ...(cut?.noLabel ? { noLabel: true } : {}), ...(prior.hold ? { hold: true } : {}) });
   }
 }
 // Mackenzie (Oct 10): videos already seen on Instagram once go way down, after
@@ -59,6 +59,12 @@ for (let k = 0; k < rounds; k++) {
 clips.sort((a, b) => !!videos[a.video].posted - !!videos[b.video].posted);
 // A priority video (Halloween, until its date) goes to the front.
 clips.sort((a, b) => !!videos[b.video].priority - !!videos[a.video].priority);
+// Two Christmas videos at once (Dec 2026): the priority Reels still to post take turns
+// by video, so a day's two Christmas Reels never show the same room.
+const done = existsSync('published.json') ? JSON.parse(readFileSync('published.json', 'utf8')) : {};
+const turn = {};
+const rank = new Map(clips.filter((c) => videos[c.video].priority).map((c) => [c.id, done[c.id]?.status === 'published' ? -1 : (turn[c.video] = (turn[c.video] ?? -1) + 1)]));
+clips.sort((a, b) => (rank.has(a.id) && rank.has(b.id) ? rank.get(a.id) - rank.get(b.id) : 0));
 writeFileSync('clips.json', `${JSON.stringify(clips, null, 2)}\n`);
 const ready = clips.filter((c) => c.start != null).length;
 console.log(`clips.json: ${clips.length} clips from ${ids.length} videos; ${ready} have a source and a start time.`);

@@ -826,7 +826,9 @@
       "#christmasfireplace",
       "#christmaseve",
       "#christmasvibes"
-    ]
+    ],
+    "perDay": 2,
+    "follow": "Follow @the.ambience.experience for more cozy scenes like this one, and subscribe to The Ambience Experience on YouTube."
   },
   "A6MZEpDTjSM": {
     "short": "Intense Fall Thunderstorm",
@@ -887,5 +889,188 @@
       "#sleepsounds"
     ],
     "fire": true
+  },
+  "yamj0sc_ptM": {
+    "short": "Cozy Christmas Cabin Ambience",
+    "place": "Panther Lake",
+    "region": null,
+    "hours": 9,
+    "photo": true,
+    "fire": true,
+    "priority": true,
+    "perDay": 2,
+    "until": "2026-12-25",
+    "endScene": true,
+    "tagline": "a lakeside cabin · Christmas",
+    "endLine": "Real sound. Merry Christmas.",
+    "endFollow": "Follow for more cozy scenes.",
+    "subscribe": true,
+    "follow": "Follow @the.ambience.experience for more cozy scenes like this one, and subscribe to The Ambience Experience on YouTube.",
+    "intro": "Hi, I'm Bob! 👋 After a long career as an engineer, I retired and went outside. This Christmas I built a warm cabin on a snowy lake, with bubble lights on the tree and a fire going, to share a little of the warmth and wonder of the season. I hope it brings some comfort to your evening.",
+    "sounds": "a crackling wood fire",
+    "musicUnstated": true,
+    "onSite": false,
+    "made": "The view outside the windows comes from original photography, the room is AI-enhanced, and the fire is AI-generated. Everything you hear is an authentic field recording.",
+    "sources": [
+      "yamj0sc_ptM"
+    ],
+    "cuts": [
+      {
+        "src": 0,
+        "start": 3,
+        "fit": "stack",
+        "detail": {
+          "x": 0.748,
+          "y": 0.417,
+          "z": 2
+        }
+      },
+      {
+        "src": 0,
+        "start": 12,
+        "fit": "stack",
+        "detail": {
+          "x": 0.061,
+          "y": 0.528,
+          "z": 2
+        }
+      },
+      {
+        "src": 0,
+        "start": 21,
+        "fit": "stack",
+        "detail": {
+          "x": 0.382,
+          "y": 0.381,
+          "z": 2.4
+        }
+      },
+      {
+        "src": 0,
+        "start": 30,
+        "fit": "stack",
+        "detail": {
+          "x": 0.093,
+          "y": 0,
+          "z": 2.8
+        },
+        "noLabel": true
+      },
+      {
+        "src": 0,
+        "start": 39,
+        "fit": "stack",
+        "detail": {
+          "x": 0.571,
+          "y": 0.787,
+          "z": 2.7
+        }
+      },
+      {
+        "src": 0,
+        "start": 48,
+        "fit": "stack",
+        "detail": {
+          "x": 0.395,
+          "y": 0.699,
+          "z": 2.7
+        }
+      },
+      {
+        "src": 0,
+        "start": 57,
+        "fit": "stack",
+        "detail": {
+          "x": 0.077,
+          "y": 1,
+          "z": 2
+        }
+      },
+      {
+        "src": 0,
+        "start": 66,
+        "fit": "stack",
+        "detail": {
+          "x": 0.977,
+          "y": 0.856,
+          "z": 2.2
+        }
+      },
+      {
+        "src": 0,
+        "start": 75,
+        "fit": "stack",
+        "detail": {
+          "x": 0.226,
+          "y": 0.09,
+          "z": 2.8
+        }
+      },
+      {
+        "src": 0,
+        "start": 84,
+        "fit": "stack",
+        "detail": {
+          "x": 0,
+          "y": 0.568,
+          "z": 2.6
+        }
+      },
+      {
+        "src": 0,
+        "start": 93,
+        "fit": "stack",
+        "detail": {
+          "x": 0.986,
+          "y": 0.451,
+          "z": 2.3
+        }
+      },
+      {
+        "src": 0,
+        "start": 102,
+        "fit": "stack",
+        "detail": {
+          "x": 0.385,
+          "y": 0,
+          "z": 2.6
+        }
+      }
+    ],
+    "hooks": [
+      "Snowed in at a lakeside cabin for Christmas",
+      "The cabin you wish you had this Christmas",
+      "Remember bubble lights on the Christmas tree?",
+      "Santa's sleigh above the hearth",
+      "Cookies, a warm mug and A Christmas Carol",
+      "Which present would you open first?",
+      "This chair by the fire is yours",
+      "Holly pillows and snow on the lake",
+      "A lantern on the mantel, snow at the window",
+      "Every Christmas needs a poinsettia",
+      "Leave the lamp on and watch it snow",
+      "Send this to someone who needs a calm night"
+    ],
+    "asks": [
+      "Would you stay for one night or the whole week?",
+      "Who would you bring along? Tag them below.",
+      "Did your family have them? Tell me about your tree.",
+      "What hangs above your fireplace at Christmas?",
+      "What do you read or watch every Christmas?",
+      "Gold, green or red? Tell me below.",
+      "Fire side or window side? Tell me below.",
+      "Is there snow where you are? Tell me below.",
+      "Candles or string lights? Tell me below.",
+      "What has to be out before it feels like Christmas at your house?",
+      "What's your favorite way to spend a snowy evening?",
+      "Who came to mind first? Send it their way."
+    ],
+    "tags": [
+      "#christmasambience",
+      "#cozychristmas",
+      "#christmascabin",
+      "#bubblelights",
+      "#snowyday"
+    ]
   }
 }

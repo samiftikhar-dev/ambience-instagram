@@ -143,6 +143,13 @@ async function main() {
   const surgeEnd = live.map((v) => v.until).sort().pop() || '';
   const cap = { special: Math.max(1, ...live.map((v) => v.perDay || 1)), regular: 1 };
   const specialLeft = clips.some((c) => ready(c) && laneOf(c) === 'special');
+  // Spread what is left so the last one lands on the final day (Dec 2026: two a day at
+  // first, then one, so Christmas Eve and Christmas Day both get a Reel).
+  if (surgeEnd) {
+    const days = Math.round((Date.parse(surgeEnd) - Date.parse(today)) / 864e5) + 1;
+    const pool = clips.filter((c) => ready(c) && laneOf(c) === 'special').length + postedToday.special;
+    cap.special = Math.min(cap.special, Math.ceil(pool / days));
+  }
   if (surgeEnd && !specialLeft) cap.regular = cap.special + 1 - postedToday.special;
   let next;
   if (process.env.CLIP) next = clips.find((c) => c.id === process.env.CLIP && ready(c));

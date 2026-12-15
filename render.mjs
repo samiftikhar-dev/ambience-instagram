@@ -126,7 +126,7 @@ export function renderClip(clip, v, outDir = 'out') {
   }
 
   const hookLines = wrap(clip.hook, 18);
-  const label = labelFor(clip, v);
+  const label = clip.noLabel ? null : labelFor(clip, v);
   // The full layout's frame starts about 656px down; keep the place line clear of it.
   // In "stack" the opening words sit on the close-up, just under the divider.
   const top = clip.fit === 'stack' ? 720 : clip.fit === 'full' ? 230 : 300;
@@ -152,7 +152,7 @@ export function renderClip(clip, v, outDir = 'out') {
     `[vc]trim=${L}:${L + F},setpts=PTS-STARTPTS[tail]`,
     `[tail][head]xfade=transition=fade:duration=${F}:offset=0[seam]`,
     `[seam][body]concat=n=2:v=1:a=0,${overlays.join(',')},format=yuv420p,fps=${FPS}[main]`,
-    ...endCardFilters(dir, 1, 2, v.hours, v.endLine),
+    ...endCardFilters(dir, 1, 2, v.hours, v.endLine, { follow: v.endFollow, subscribe: v.subscribe }),
     `[main][end]xfade=transition=fade:duration=${END_FADE}:offset=${L - END_FADE},format=yuv420p[v]`,
     `[0:a]aformat=sample_rates=48000:channel_layouts=stereo,asplit=3[aa][ab][ac]`,
     `[aa]atrim=0:${F},asetpts=PTS-STARTPTS[ahead]`,

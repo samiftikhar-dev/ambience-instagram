@@ -61,12 +61,13 @@ function bodyLines(clip, v) {
   const hook = `${clip.hook}.`.replace(/([.?!])\.$/, '$1');
   const said = `${clip.hook} ${v.made}`;
   const showPlace = !v.anon && overlap(v.place, said) < 0.6;
-  return { hook, place: showPlace ? `${placeLine(v)}.` : null, made: madeLine(v), hear: `You'll hear ${v.sounds}.${v.music ? '' : ' No music.'}` };
+  return { hook, place: showPlace ? `${placeLine(v)}.` : null, made: madeLine(v), hear: `You'll hear ${v.sounds}.${v.music || v.musicUnstated ? '' : ' No music.'}` };
 }
 
 /** Mackenzie's note (Oct 10): a place followed by a colon reads as clunky, so every line is a sentence. */
 export function captionFor(clip, v) {
-  const first = /-1$/.test(clip.id);
+  const n = Number(clip.id.match(/-(\d+)$/)?.[1]);
+  const first = n === 1;
   const b = bodyLines(clip, v);
   const lines = [
     b.hook,
@@ -78,7 +79,11 @@ export function captionFor(clip, v) {
     // The intro says Bob records the sounds himself, so it is not used where others did.
     first && !v.sharedSound ? (v.intro || INTRO) : '— Bob',
     '',
+    // Sam (Dec 15 2026): push harder for followers. `asks` is one question per Reel
+    // (it invites comments) and `follow` asks for the follow and the subscribe.
+    ...(v.asks?.[n - 1] ? [v.asks[n - 1], ''] : []),
     `Find the full ${hoursWord(v.hours)}-hour video, "${v.short}", on YouTube at The Ambience Experience. Link in bio.`,
+    ...(v.follow ? ['', v.follow] : []),
     '',
     v.tags.slice(0, 5).join(' '),
   ];

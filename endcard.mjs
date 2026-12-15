@@ -33,14 +33,14 @@ export const endCardInputs = (photo = END_PHOTO) => [
 ];
 
 /** Filters that turn the photo input (index p) and logo input (index l) into the labelled stream [end]. */
-export function endCardFilters(dir, p, l, hours, line1 = 'Real places, real sound.') {
+export function endCardFilters(dir, p, l, hours, line1 = 'Real places, real sound.', { follow = 'Follow for more scenes like this.', subscribe = false } = {}) {
   const text = [
     dt(dir, 'e_name', spaced('The Ambience Experience'), { font: SANS, size: 32, y: 640, color: '0xE8E4DC' }),
     dt(dir, 'e_l0', "Hi, I'm Bob.", { font: SERIF, size: 76, y: 720 }),
     dt(dir, 'e_l1', line1, { font: SERIF, size: 48, y: 836 }),
-    dt(dir, 'e_l2', 'Follow for more scenes like this.', { font: SERIF, size: 48, y: 920 }),
-    dt(dir, 'e_c0', `The full ${hoursWord(hours)}-hour video`, { font: SANS, size: 40, y: 1060, color: '0xE09A52' }),
-    dt(dir, 'e_c1', 'is on YouTube.', { font: SANS, size: 40, y: 1118, color: '0xE09A52' }),
+    dt(dir, 'e_l2', follow, { font: SERIF, size: 48, y: 920 }),
+    dt(dir, 'e_c0', subscribe ? 'Subscribe on YouTube for' : `The full ${hoursWord(hours)}-hour video`, { font: SANS, size: 40, y: 1060, color: '0xE09A52' }),
+    dt(dir, 'e_c1', subscribe ? `the full ${hoursWord(hours)}-hour video.` : 'is on YouTube.', { font: SANS, size: 40, y: 1118, color: '0xE09A52' }),
     dt(dir, 'e_c2', 'Link in bio.', { font: SANS, size: 40, y: 1176, color: '0xE09A52' }),
   ];
   return [
